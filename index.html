@@ -56,6 +56,18 @@
     border-radius:100px;
     filter:blur(1px);
     opacity:.85;
+    pointer-events:auto;
+    cursor:pointer;
+    transition:filter .2s ease, opacity .2s ease;
+  }
+  .cloud:hover, .cloud:focus-visible{
+    filter:blur(0px) brightness(1.03);
+    opacity:1;
+  }
+  .cloud:focus-visible{
+    outline:2px solid var(--sky-blue);
+    outline-offset:6px;
+    border-radius:100px;
   }
   .cloud::before, .cloud::after{
     content:"";
@@ -283,6 +295,83 @@
     z-index:1;
   }
 
+  /* ---------- 구름 팝업 ---------- */
+  .modal-backdrop{
+    position:fixed;
+    inset:0;
+    z-index:20;
+    background:rgba(10,25,45,.55);
+    backdrop-filter:blur(3px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s ease;
+  }
+  .modal-backdrop.open{
+    opacity:1;
+    pointer-events:auto;
+  }
+  .modal-card{
+    background:var(--paper);
+    border-radius:28px;
+    max-width:380px;
+    width:100%;
+    padding:36px 32px 32px;
+    text-align:center;
+    box-shadow:0 30px 70px -20px rgba(10,25,45,.5);
+    transform:translateY(16px) scale(.97);
+    transition:transform .25s ease;
+  }
+  .modal-backdrop.open .modal-card{
+    transform:translateY(0) scale(1);
+  }
+  .modal-card .label{
+    font-size:13px;
+    letter-spacing:.2em;
+    color:var(--sky-blue);
+    text-transform:uppercase;
+    margin-bottom:14px;
+    font-weight:600;
+  }
+  .modal-card svg{
+    width:180px;
+    height:180px;
+    margin:6px auto 18px;
+    display:block;
+  }
+  .modal-card h3{
+    font-size:22px;
+    margin:0 0 10px;
+    color:var(--ink);
+  }
+  .modal-card p{
+    margin:0 0 24px;
+    color:var(--ink-soft);
+    line-height:1.7;
+    font-size:15px;
+  }
+  .modal-close{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:12px 26px;
+    border-radius:999px;
+    border:none;
+    background:var(--sky-deep);
+    color:#eaf3fb;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+  }
+  .modal-close:hover{background:var(--sky-blue);}
+  .modal-close:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+  }
+
   @media (prefers-reduced-motion: reduce){
     .cloud, .scroll-cue span, .star{animation:none !important;}
   }
@@ -290,11 +379,11 @@
 </head>
 <body>
 
-  <div class="cloud-layer" aria-hidden="true">
-    <div class="cloud c1"></div>
-    <div class="cloud c2"></div>
-    <div class="cloud c3"></div>
-    <div class="cloud c4"></div>
+  <div class="cloud-layer">
+    <div class="cloud c1" role="button" tabindex="0" aria-label="자랑 보기"></div>
+    <div class="cloud c2" role="button" tabindex="0" aria-label="자랑 보기"></div>
+    <div class="cloud c3" role="button" tabindex="0" aria-label="자랑 보기"></div>
+    <div class="cloud c4" role="button" tabindex="0" aria-label="자랑 보기"></div>
   </div>
   <div class="stars" id="stars" aria-hidden="true"></div>
 
@@ -337,6 +426,27 @@
 
   <footer>© 오호라</footer>
 
+  <div class="modal-backdrop" id="cloudModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <p class="label">Pride</p>
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <ellipse cx="100" cy="150" rx="80" ry="14" fill="#bcd8ec" opacity=".5"/>
+        <circle cx="100" cy="108" r="78" fill="#ffffff" stroke="#cfe4f2" stroke-width="4"/>
+        <circle cx="100" cy="108" r="60" fill="#eaf5fc"/>
+        <circle cx="76" cy="96" r="20" fill="#ffbf6b"/>
+        <rect x="68" y="94" width="16" height="6" rx="2" fill="#1f3f63"/>
+        <path d="M118 84 q18 -14 34 2 q10 12 -4 24 q-16 12 -30 -2 q-10 -12 0 -24 z" fill="#7fbf8b"/>
+        <path d="M96 128 q14 -10 28 2 q8 10 -4 20 q-12 10 -24 -2 q-8 -10 0 -20 z" fill="#f2a488"/>
+        <circle cx="66" cy="132" r="15" fill="#8ec4e8"/>
+        <line x1="150" y1="70" x2="168" y2="42" stroke="#3c5773" stroke-width="4" stroke-linecap="round"/>
+        <line x1="158" y1="76" x2="178" y2="52" stroke="#3c5773" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <h3 class="display" id="modalTitle">음식, 가리지 않고 잘 먹어요</h3>
+      <p>뭐든 맛있게 잘 먹는 게 은근한 자랑이에요. 편식 없이, 새로운 음식도 늘 즐겁게 도전합니다.</p>
+      <button class="modal-close" id="modalClose" type="button">닫기</button>
+    </div>
+  </div>
+
 <script>
   // 별 생성 + 스크롤에 따라 밤하늘 노출
   const starsEl = document.getElementById('stars');
@@ -372,6 +482,39 @@
     }
     copiedMsg.classList.add('show');
     setTimeout(()=>copiedMsg.classList.remove('show'), 2000);
+  });
+
+  // 구름 클릭 -> 팝업
+  const modal = document.getElementById('cloudModal');
+  const modalClose = document.getElementById('modalClose');
+  let lastFocused = null;
+
+  const openModal = (trigger) => {
+    lastFocused = trigger;
+    modal.classList.add('open');
+    modalClose.focus();
+  };
+  const closeModal = () => {
+    modal.classList.remove('open');
+    if(lastFocused) lastFocused.focus();
+  };
+
+  document.querySelectorAll('.cloud').forEach(cloud => {
+    cloud.addEventListener('click', () => openModal(cloud));
+    cloud.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        openModal(cloud);
+      }
+    });
+  });
+
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if(e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape' && modal.classList.contains('open')) closeModal();
   });
 </script>
 </body>
