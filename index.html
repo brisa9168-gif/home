@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>오호라 · 자기소개</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin
+  href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css" />
+<style>
+  :root{
+    --sky-day:#cfe9fb;
+    --sky-mid:#8ec4e8;
+    --sky-blue:#4f8fc0;
+    --sky-deep:#1f3f63;
+    --sky-night:#0e2038;
+    --cloud:#ffffff;
+    --ink:#12233a;
+    --ink-soft:#3c5773;
+    --paper:#f6fbff;
+    --accent:#ffbf6b;
+    --accent-soft:#ffd9a0;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Pretendard Variable','Pretendard',-apple-system,sans-serif;
+    color:var(--ink);
+    background:
+      linear-gradient(
+        to bottom,
+        var(--sky-day) 0%,
+        var(--sky-mid) 22%,
+        var(--sky-blue) 46%,
+        var(--sky-deep) 72%,
+        var(--sky-night) 100%
+      );
+    overflow-x:hidden;
+  }
+  .display{font-family:'Gowun Batang', serif;}
+
+  /* ---------- 구름 배경 ---------- */
+  .cloud-layer{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    overflow:hidden;
+  }
+  .cloud{
+    position:absolute;
+    background:var(--cloud);
+    border-radius:100px;
+    filter:blur(1px);
+    opacity:.85;
+  }
+  .cloud::before, .cloud::after{
+    content:"";
+    position:absolute;
+    background:var(--cloud);
+    border-radius:100px;
+  }
+  .c1{width:180px;height:56px;top:8%;left:-220px;opacity:.9;animation:drift 46s linear infinite;}
+  .c1::before{width:90px;height:90px;top:-40px;left:20px;}
+  .c1::after{width:70px;height:70px;top:-28px;left:90px;}
+  .c2{width:120px;height:40px;top:18%;left:-160px;opacity:.75;animation:drift 34s linear infinite;animation-delay:-10s;}
+  .c2::before{width:60px;height:60px;top:-26px;left:14px;}
+  .c2::after{width:46px;height:46px;top:-18px;left:60px;}
+  .c3{width:220px;height:64px;top:34%;left:-260px;opacity:.55;animation:drift 60s linear infinite;animation-delay:-22s;}
+  .c3::before{width:100px;height:100px;top:-46px;left:30px;}
+  .c3::after{width:80px;height:80px;top:-32px;left:110px;}
+  .c4{width:140px;height:44px;top:5%;left:-180px;opacity:.6;animation:drift 52s linear infinite;animation-delay:-30s;}
+  .c4::before{width:70px;height:70px;top:-30px;left:16px;}
+  .c4::after{width:54px;height:54px;top:-20px;left:70px;}
+  @keyframes drift{
+    to{transform:translateX(calc(100vw + 300px));}
+  }
+
+  .stars{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    opacity:0;
+    transition:opacity .6s ease;
+  }
+  .stars.on{opacity:1;}
+  .star{
+    position:absolute;
+    width:2px;height:2px;
+    background:#fff;
+    border-radius:50%;
+    animation:twinkle 3.5s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:.15;}
+    50%{opacity:1;}
+  }
+
+  section{position:relative;z-index:1;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:32px 24px;
+  }
+  .eyebrow{
+    font-size:14px;
+    letter-spacing:.28em;
+    color:var(--ink-soft);
+    margin-bottom:18px;
+    text-transform:uppercase;
+  }
+  .name{
+    font-size:clamp(48px,10vw,104px);
+    line-height:1.05;
+    margin:0 0 22px;
+    color:var(--ink);
+    letter-spacing:-.01em;
+  }
+  .tagline{
+    font-size:clamp(16px,2.4vw,20px);
+    color:var(--ink-soft);
+    max-width:520px;
+    line-height:1.7;
+    margin:0;
+  }
+  .scroll-cue{
+    margin-top:64px;
+    font-size:13px;
+    color:var(--ink-soft);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    opacity:.8;
+  }
+  .scroll-cue span{
+    width:1px;height:36px;
+    background:var(--ink-soft);
+    animation:bob 2s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{transform:translateY(0);opacity:.4;}
+    50%{transform:translateY(8px);opacity:1;}
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about{
+    padding:120px 24px 100px;
+    display:grid;
+    gap:28px;
+    max-width:920px;
+    margin:0 auto;
+    grid-template-columns:1fr 1fr;
+  }
+  @media(max-width:760px){
+    .about{grid-template-columns:1fr;padding:80px 20px 60px;}
+  }
+  .card{
+    background:rgba(255,255,255,.86);
+    backdrop-filter:blur(6px);
+    border-radius:28px;
+    padding:40px 34px;
+    box-shadow:0 20px 50px -20px rgba(15,45,80,.35);
+    border:1px solid rgba(255,255,255,.6);
+  }
+  .card .label{
+    font-size:13px;
+    letter-spacing:.2em;
+    color:var(--sky-blue);
+    text-transform:uppercase;
+    margin-bottom:14px;
+    font-weight:600;
+  }
+  .card h3{
+    font-size:26px;
+    margin:0 0 14px;
+    color:var(--ink);
+  }
+  .card p{
+    margin:0;
+    color:var(--ink-soft);
+    line-height:1.75;
+    font-size:15px;
+  }
+  .card.sleep{
+    background:rgba(30,63,99,.55);
+    border:1px solid rgba(255,255,255,.15);
+  }
+  .card.sleep .label{color:var(--accent-soft);}
+  .card.sleep h3, .card.sleep p{color:#eaf3fb;}
+
+  /* ---------- CTA ---------- */
+  .cta{
+    min-height:70vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:60px 24px 120px;
+    color:#eaf3fb;
+  }
+  .moon{
+    width:64px;height:64px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #fff6de, var(--accent-soft) 60%, transparent 61%);
+    box-shadow:0 0 40px 6px rgba(255,217,160,.35);
+    margin-bottom:28px;
+  }
+  .cta h2{
+    font-size:clamp(26px,4vw,36px);
+    margin:0 0 14px;
+    color:#f7fbff;
+  }
+  .cta p{
+    color:#c9dceb;
+    margin:0 0 34px;
+    max-width:420px;
+    line-height:1.7;
+    font-size:15px;
+  }
+  .cta-buttons{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:15px 28px;
+    border-radius:999px;
+    font-size:15px;
+    font-weight:600;
+    text-decoration:none;
+    cursor:pointer;
+    border:none;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn:focus-visible{
+    outline:2px solid var(--accent-soft);
+    outline-offset:3px;
+  }
+  .btn-primary{
+    background:var(--accent);
+    color:#2b1b06;
+    box-shadow:0 14px 30px -10px rgba(255,191,107,.6);
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{
+    background:transparent;
+    color:#eaf3fb;
+    border:1px solid rgba(255,255,255,.35);
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,.08);}
+  .copied-msg{
+    margin-top:14px;
+    font-size:13px;
+    color:var(--accent-soft);
+    height:16px;
+    opacity:0;
+    transition:opacity .3s ease;
+  }
+  .copied-msg.show{opacity:1;}
+
+  footer{
+    text-align:center;
+    padding:26px;
+    font-size:12px;
+    color:#7d97ac;
+    position:relative;
+    z-index:1;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .cloud, .scroll-cue span, .star{animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="cloud-layer" aria-hidden="true">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="cloud c4"></div>
+  </div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+
+  <header class="hero">
+    <p class="eyebrow">Self Introduction</p>
+    <h1 class="name display">오호라</h1>
+    <p class="tagline">
+      새로운 것을 배우다가도, 결국은 눕는 사람.<br>
+      하늘 아래에서 가장 여유로운 하루를 보냅니다.
+    </p>
+    <div class="scroll-cue">
+      <span></span>
+      SCROLL
+    </div>
+  </header>
+
+  <section class="about">
+    <div class="card">
+      <p class="label">Hobby</p>
+      <h3 class="display">새로운 것 배우기</h3>
+      <p>어제는 몰랐던 것을 오늘은 아는 재미로 하루를 채웁니다. 배움에는 끝이 없다는 말을 가장 즐겁게 실천하는 중이에요.</p>
+    </div>
+    <div class="card sleep">
+      <p class="label">Specialty</p>
+      <h3 class="display">14시간 수면 & 하루 종일 눕기</h3>
+      <p>하루 14시간 수면은 기본값, 나머지 시간은 누운 채로 흘려보내는 것도 어엿한 특기입니다. 쉬는 데는 진심이거든요.</p>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="moon" aria-hidden="true"></div>
+    <h2 class="display">이야기 나누고 싶다면</h2>
+    <p>편하게 이메일로 연락 주세요. 아마 누워서 답장하고 있을지도 몰라요.</p>
+    <div class="cta-buttons">
+      <a class="btn btn-primary" href="mailto:brisa68@naver.com">메일 보내기</a>
+      <button class="btn btn-ghost" id="copyBtn" type="button">brisa68@naver.com 복사</button>
+    </div>
+    <p class="copied-msg" id="copiedMsg">이메일 주소를 복사했어요</p>
+  </section>
+
+  <footer>© 오호라</footer>
+
+<script>
+  // 별 생성 + 스크롤에 따라 밤하늘 노출
+  const starsEl = document.getElementById('stars');
+  const starCount = 60;
+  for(let i=0;i<starCount;i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.top = Math.random()*100 + '%';
+    s.style.left = Math.random()*100 + '%';
+    s.style.animationDelay = (Math.random()*3.5) + 's';
+    starsEl.appendChild(s);
+  }
+  const onScroll = () => {
+    const progress = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+    starsEl.classList.toggle('on', progress > 0.45);
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // 이메일 복사
+  const copyBtn = document.getElementById('copyBtn');
+  const copiedMsg = document.getElementById('copiedMsg');
+  copyBtn.addEventListener('click', async () => {
+    try{
+      await navigator.clipboard.writeText('brisa68@naver.com');
+    }catch(e){
+      const ta = document.createElement('textarea');
+      ta.value = 'brisa68@naver.com';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    copiedMsg.classList.add('show');
+    setTimeout(()=>copiedMsg.classList.remove('show'), 2000);
+  });
+</script>
+</body>
+</html>
